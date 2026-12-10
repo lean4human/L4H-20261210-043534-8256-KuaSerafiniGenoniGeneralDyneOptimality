@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the loss rate $\\kappa>0$, the squeezing strength $0\\le\\chi<\\kappa/2$, and the mean thermal occupation $n_{\\mathrm{th}}\\ge0$ be real.",
+      "id": "stable-thermal-regime",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ κ χ nth : ℝ, 0 < κ → 0 ≤ χ → χ < κ / 2 → 0 ≤ nth →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the ordered quadratures $(x,p)$, a physical covariance $X$ is a real symmetric $2\\times2$ matrix satisfying $X+\\mathrm{i}\\Omega\\succeq0$ as a complex Hermitian matrix.",
+      "id": "one-mode-physicality",
+      "lean_fragment": "def GeneralDyneTarget.IsPhysical (M : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  M.IsSymm ∧ ((M.map Complex.ofReal) + Complex.I •\n      ((-Matrix.J (Fin 1) ℂ).submatrix\n        (fun i : Fin (2 * 1) => if i.val % 2 = 0 then\n          Sum.inl ((Fin.cast (Nat.mul_comm 2 1) i).divNat)\n        else Sum.inr ((Fin.cast (Nat.mul_comm 2 1) i).divNat))\n        (fun i : Fin (2 * 1) => if i.val % 2 = 0 then\n          Sum.inl ((Fin.cast (Nat.mul_comm 2 1) i).divNat)\n        else Sum.inr ((Fin.cast (Nat.mul_comm 2 1) i).divNat)))).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\Omega&=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},&\nA&=\\operatorname{diag}(-\\kappa/2-\\chi,-\\kappa/2+\\chi),\\\\\nC&=\\sqrt{\\kappa}\\,\\Omega,&\n\\sigma_{\\mathrm{in}}&=\\nu I_2,\\qquad D=\\kappa\\nu I_2.\n\\end{aligned}\n$$",
+      "id": "oscillator-coefficients",
+      "lean_fragment": "noncomputable def GeneralDyneTarget.driftA (κ χ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![-κ / 2 - χ, 0; 0, -κ / 2 + χ]\n\nnoncomputable def GeneralDyneTarget.coupling (κ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  Real.sqrt κ • (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ)\n\nnoncomputable def GeneralDyneTarget.eMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) * GeneralDyneTarget.coupling κ *\n    (ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) * CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\nnoncomputable def GeneralDyneTarget.bMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  GeneralDyneTarget.coupling κ * (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) *\n    CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\n/-- The stationary conditional covariance equation (55). -/\ndef GeneralDyneTarget.steadyEq (κ χ ν : ℝ) (σm σ : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ) * σ +\n  σ * (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ)ᵀ +\n  (((κ * ν) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) - GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.eMat κ ν σm)ᵀ) -\n  σ * GeneralDyneTarget.bMat κ ν σm * (GeneralDyneTarget.bMat κ ν σm)ᵀ * σ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nL&=(\\sigma_{\\mathrm{in}}+M)^{-1/2},&\nE&=\\Omega C\\sigma_{\\mathrm{in}}L,&\nB&=C\\Omega L,\\\\\n\\widetilde A&=A+EB^{\\mathsf T},&\n\\widetilde D&=D-EE^{\\mathsf T}.\n\\end{aligned}\n$$",
+      "id": "monitoring-coefficients",
+      "lean_fragment": "noncomputable def GeneralDyneTarget.eMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) * GeneralDyneTarget.coupling κ *\n    (ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) * CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\nnoncomputable def GeneralDyneTarget.bMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  GeneralDyneTarget.coupling κ * (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) *\n    CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\n/-- The stationary conditional covariance equation (55). -/\ndef GeneralDyneTarget.steadyEq (κ χ ν : ℝ) (σm σ : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ) * σ +\n  σ * (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ)ᵀ +\n  (((κ * ν) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) - GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.eMat κ ν σm)ᵀ) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widetilde A S+S\\widetilde A^{\\mathsf T}+\\widetilde D-SBB^{\\mathsf T}S=0.\n$$",
+      "id": "stationary-riccati",
+      "lean_fragment": "def GeneralDyneTarget.steadyEq (κ χ ν : ℝ) (σm σ : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ) * σ +\n  σ * (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ)ᵀ +\n  (((κ * ν) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) - GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.eMat κ ν σm)ᵀ) -\n  σ * GeneralDyneTarget.bMat κ ν σm * (GeneralDyneTarget.bMat κ ν σm)ᵀ * σ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nv_*=\\frac{(\\nu-1)\\sqrt{1-r^2}+\\sqrt{(\\nu-1)^2(1-r^2)+4\\nu}}{2}.\n$$",
+      "id": "explicit-minimum",
+      "lean_fragment": "noncomputable def GeneralDyneTarget.vStar (r ν : ℝ) : ℝ :=\n  ((ν - 1) * Real.sqrt (1 - r ^ 2) +\n    Real.sqrt ((ν - 1) ^ 2 * (1 - r ^ 2) + 4 * ν)) / 2\n\nnoncomputable def GeneralDyneTarget.optMeas (r : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![(1 - r) / (1 + r), 0; 0, (1 + r) / (1 - r)]\n\ndef wishpool_target_prop : Prop :=\n  ∀ κ χ nth : ℝ, 0 < κ → 0 ≤ χ → χ < κ / 2 → 0 ≤ nth →\n    (∀ σm σ : Matrix (Fin 2) (Fin 2) ℝ, GeneralDyneTarget.IsPhysical σm →\n      GeneralDyneTarget.IsPhysical σ → GeneralDyneTarget.steadyEq κ χ (2 * nth + 1) σm σ →\n      GeneralDyneTarget.vStar (2 * χ / κ) (2 * nth + 1) ≤ Real.sqrt σ.det) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite physical general-dyne measurement covariance $M$ and every physical stationary conditional covariance $S$ satisfying the Riccati equation for $M$, prove that $\\sqrt{\\det S}\\ge v_*$.",
+      "id": "global-lower-bound",
+      "lean_fragment": "    (∀ σm σ : Matrix (Fin 2) (Fin 2) ℝ, GeneralDyneTarget.IsPhysical σm →\n      GeneralDyneTarget.IsPhysical σ → GeneralDyneTarget.steadyEq κ χ (2 * nth + 1) σm σ →\n      GeneralDyneTarget.vStar (2 * χ / κ) (2 * nth + 1) ≤ Real.sqrt σ.det) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$",
+      "id": "aligned-pure-measurement",
+      "lean_fragment": "noncomputable def GeneralDyneTarget.optMeas (r : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![(1 - r) / (1 + r), 0; 0, (1 + r) / (1 - r)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that a physical stationary conditional covariance attains equality for the aligned pure measurement\n$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$",
+      "id": "stationary-attainment",
+      "lean_fragment": "    (∃ σ : Matrix (Fin 2) (Fin 2) ℝ, GeneralDyneTarget.IsPhysical σ ∧\n      GeneralDyneTarget.steadyEq κ χ (2 * nth + 1) (GeneralDyneTarget.optMeas (2 * χ / κ)) σ ∧\n      Real.sqrt σ.det = GeneralDyneTarget.vStar (2 * χ / κ) (2 * nth + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5557dad09f672e8642b775b85150e6ae7777b94d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the exact minimum over finite physical general-dyne measurements. It requires a lower bound for every physical stationary solution and a physical stationary attainer for the aligned pure measurement.",
+      "credit": "K. H. Kua, Alessio Serafini and Marco G. Genoni give the phase-zero optimizer in Eq. (66) and conjecture global optimality in arXiv:2506.22288v2. The pinned TrureTuring result proves the universal lower bound and aligned attainment.",
+      "motivation": "For a fixed stable single-mode optical parametric oscillator and thermal bath, Eq. (52) reduces steady-state daemonic ergotropy maximization to minimizing the symplectic eigenvalue of the conditional covariance.",
+      "statement": "Consider a stable single-mode optical parametric oscillator coupled to a thermal bath. For every parameter triple in the regime below, put $r=2\\chi/\\kappa$, $\\nu=2n_{\\mathrm{th}}+1$ and\n$$\nv_*=\\frac{(\\nu-1)\\sqrt{1-r^2}+\\sqrt{(\\nu-1)^2(1-r^2)+4\\nu}}{2}.\n$$\nFor every finite physical general-dyne measurement covariance $M$ and every physical stationary conditional covariance $S$ satisfying the Riccati equation for $M$, prove that $\\sqrt{\\det S}\\ge v_*$. Prove also that a physical stationary conditional covariance attains equality for the aligned pure measurement\n$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$\nThis gives the global optimum over the finite measurement covariances, including arbitrary phases and noisy measurements.",
+      "title": "Kua–Serafini–Genoni’s steady-state general-dyne optimality conjecture for a thermal optical parametric oscillator"
+    },
+    "zh": {
+      "contribution": "冻结命题在有限物理广义外差测量域上给出显式最小值，要求所有物理稳态条件协方差满足下界，并要求对齐纯测量存在达到等号的物理稳态解。",
+      "credit": "K. H. Kua、Alessio Serafini 与 Marco G. Genoni 给出式 (66) 的零相位最优测量，并在 arXiv:2506.22288v2 中提出全局最优性猜想。固定 TrureTuring 声明证明全称下界与对齐取等。",
+      "motivation": "给定稳定单模光学参量振荡器和热浴，论文式 (52) 将稳态测量辅助可提取功的最大化化为条件协方差单个辛本征值的最小化。",
+      "statement": "考虑与热浴耦合的稳定单模光学参量振荡器。对满足下列假设的每组参数，记 $r=2\\chi/\\kappa$、$\\nu=2n_{\\mathrm{th}}+1$，并定义\n$$\nv_*=\\frac{(\\nu-1)\\sqrt{1-r^2}+\\sqrt{(\\nu-1)^2(1-r^2)+4\\nu}}{2}.\n$$\n证明对任意有限的物理广义外差测量协方差 $M$，以及任意满足该测量的稳态 Riccati 方程的物理条件协方差 $S$，都有 $\\sqrt{\\det S}\\ge v_*$。再证明下列与振荡器主轴对齐的纯测量存在达到等号的物理稳态条件协方差\n$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$\n因此该下界是所有有限测量协方差上的全局最优值，比较范围包括任意测量相位及含噪测量。",
+      "title": "Kua–Serafini–Genoni 的热光学参量振荡器稳态广义外差监测最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043534-8256-KuaSerafiniGenoniGeneralDyneOptimality",
+  "review_scope": {
+    "boundary_cases": "Both zero pump and zero thermal occupation are included. The critical pump is excluded by the stability hypothesis. Physical covariance permits the determinant-one uncertainty boundary.",
+    "correspondence": {
+      "conclusion": "The determinant square root is at least the explicit vStar for every admissible stationary pair. At the aligned pure measurement there exists a physical stationary covariance yielding equality.",
+      "correspondence": "The two conjuncts implement the finite-covariance optimum suggested after Eq. (66). Eq. (52) supplies the objective and the pinned upstream declaration supplies the explicit minimum and witness.",
+      "definitions": "The manuscript retains the one-mode uncertainty condition, stable thermal oscillator coefficients, monitoring coefficients, and stationary Riccati equation. The pinned result provides vStar and the corresponding closed-form minimum.",
+      "hypotheses": "The bound ranges over all real positive damping, nonnegative subcritical pump and nonnegative thermal occupation, and all finite physical measurement and stationary conditional covariances satisfying the specified equation.",
+      "reviewer": "site-review-BIaIb4GPlIVpH_yqdCsG4_M3TkcpQhZMdRpGS0sBsg4",
+      "scope": "The target covers the steady-state single-mode stable thermal oscillator and finite measurements, including arbitrary phase and noise. The paper treats ideal homodyne limits, and discusses multimode and adaptive monitoring in separate passages.",
+      "source_statement": "The paragraph after Eq. (66) in section VI A, page 12, conjectures that the aligned phase-zero measurement is globally optimal at steady state."
+    },
+    "dependencies": "The model uses the paper’s Eqs. (1), (21), (22), (25), (52), (55), (57), (58) and (66). The target depends on Mathlib, and the solution cites the fixed TrureTuring declaration GeneralDyneSteadyStateOptimality.result.",
+    "domains": "The scalars are real and both covariances are real two by two symmetric matrices with complex positive semidefinite uncertainty matrices.",
+    "nonvacuity": "Aligned attainment provides a stationary physical witness at every admissible parameter triple. At damping two with zero pump and zero bath occupation, the identity is both the aligned measurement and an attaining covariance.",
+    "preparer": "site-publication-5557dad09f672e8642b775b85150e6ae7777b94d",
+    "reviewer": "site-review-BIaIb4GPlIVpH_yqdCsG4_M3TkcpQhZMdRpGS0sBsg4",
+    "source_sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295",
+    "target_digest": "31b04016f85cc16984733fefa66a9f104797b31e4b9de7b62062242f96ad019b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. H. Kua",
+      "Alessio Serafini",
+      "Marco G. Genoni"
+    ],
+    "locator": "§ VI A, “Example: daemonic ergotropy in a continuously monitored optical parametric oscillator,” printed and PDF p. 12, right column, paragraph immediately after Eq. (66), beginning “We have also numerically verified that non-zero phases”.",
+    "path": "README.md",
+    "prior_credit": "Kua, Serafini and Genoni establish the phase-zero optimizer in Eq. (66) and conjecture its global optimality. The fixed TrureTuring declaration supplies the explicit minimum and proves both the universal bound and its attainment by the proposed finite measurement.",
+    "revision": "5557dad09f672e8642b775b85150e6ae7777b94d",
+    "sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295"
+  },
+  "source_digest": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295",
+  "sources": {
+    "README.md": {
+      "sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped MatrixOrder ComplexOrder\n\n/-- One-mode uncertainty condition in interleaved quadrature order. -/\ndef GeneralDyneTarget.IsPhysical (M : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  M.IsSymm ∧ ((M.map Complex.ofReal) + Complex.I •\n      ((-Matrix.J (Fin 1) ℂ).submatrix\n        (fun i : Fin (2 * 1) => if i.val % 2 = 0 then\n          Sum.inl ((Fin.cast (Nat.mul_comm 2 1) i).divNat)\n        else Sum.inr ((Fin.cast (Nat.mul_comm 2 1) i).divNat))\n        (fun i : Fin (2 * 1) => if i.val % 2 = 0 then\n          Sum.inl ((Fin.cast (Nat.mul_comm 2 1) i).divNat)\n        else Sum.inr ((Fin.cast (Nat.mul_comm 2 1) i).divNat)))).PosSemidef\n\n/-- Drift and passive coupling for the thermal optical parametric oscillator. -/\nnoncomputable def GeneralDyneTarget.driftA (κ χ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![-κ / 2 - χ, 0; 0, -κ / 2 + χ]\n\nnoncomputable def GeneralDyneTarget.coupling (κ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  Real.sqrt κ • (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ)\n\nnoncomputable def GeneralDyneTarget.eMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) * GeneralDyneTarget.coupling κ *\n    (ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) * CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\nnoncomputable def GeneralDyneTarget.bMat (κ ν : ℝ) (σm : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℝ :=\n  GeneralDyneTarget.coupling κ * (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) *\n    CFC.sqrt ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) + σm)⁻¹\n\n/-- The stationary conditional covariance equation (55). -/\ndef GeneralDyneTarget.steadyEq (κ χ ν : ℝ) (σm σ : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ) * σ +\n  σ * (GeneralDyneTarget.driftA κ χ + GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.bMat κ ν σm)ᵀ)ᵀ +\n  (((κ * ν) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) - GeneralDyneTarget.eMat κ ν σm *\n    (GeneralDyneTarget.eMat κ ν σm)ᵀ) -\n  σ * GeneralDyneTarget.bMat κ ν σm * (GeneralDyneTarget.bMat κ ν σm)ᵀ * σ = 0\n\nnoncomputable def GeneralDyneTarget.vStar (r ν : ℝ) : ℝ :=\n  ((ν - 1) * Real.sqrt (1 - r ^ 2) +\n    Real.sqrt ((ν - 1) ^ 2 * (1 - r ^ 2) + 4 * ν)) / 2\n\nnoncomputable def GeneralDyneTarget.optMeas (r : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![(1 - r) / (1 + r), 0; 0, (1 + r) / (1 - r)]\n\ndef wishpool_target_prop : Prop :=\n  ∀ κ χ nth : ℝ, 0 < κ → 0 ≤ χ → χ < κ / 2 → 0 ≤ nth →\n    (∀ σm σ : Matrix (Fin 2) (Fin 2) ℝ, GeneralDyneTarget.IsPhysical σm →\n      GeneralDyneTarget.IsPhysical σ → GeneralDyneTarget.steadyEq κ χ (2 * nth + 1) σm σ →\n      GeneralDyneTarget.vStar (2 * χ / κ) (2 * nth + 1) ≤ Real.sqrt σ.det) ∧\n    (∃ σ : Matrix (Fin 2) (Fin 2) ℝ, GeneralDyneTarget.IsPhysical σ ∧\n      GeneralDyneTarget.steadyEq κ χ (2 * nth + 1) (GeneralDyneTarget.optMeas (2 * χ / κ)) σ ∧\n      Real.sqrt σ.det = GeneralDyneTarget.vStar (2 * χ / κ) (2 * nth + 1))\n",
+    "state": "preparing",
+    "target_digest": "31b04016f85cc16984733fefa66a9f104797b31e4b9de7b62062242f96ad019b"
+  },
+  "target_id": "proposition"
+}
