@@ -24,6 +24,30 @@
           "value": "按式 (52)，给定振荡器和热浴后，稳态测量辅助可提取功随 $\\sqrt{\\det S}$ 增大而减少。求得该最小值就能确定一种使模型中可提取功达到最大的固定有限测量。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero pump and zero thermal occupation are included. The critical pump is excluded by the stability hypothesis. Physical covariance permits the determinant-one uncertainty boundary.",
+        "correspondence": {
+          "conclusion": "The determinant square root is at least the explicit vStar for every admissible stationary pair. At the aligned pure measurement there exists a physical stationary covariance yielding equality.",
+          "correspondence": "The two conjuncts implement the finite-covariance optimum suggested after Eq. (66). Eq. (52) supplies the objective and the pinned upstream declaration supplies the explicit minimum and witness.",
+          "definitions": "The manuscript retains the one-mode uncertainty condition, stable thermal oscillator coefficients, monitoring coefficients, and stationary Riccati equation. The pinned result provides vStar and the corresponding closed-form minimum.",
+          "hypotheses": "The bound ranges over all real positive damping, nonnegative subcritical pump and nonnegative thermal occupation, and all finite physical measurement and stationary conditional covariances satisfying the specified equation.",
+          "reviewer": "site-review-BIaIb4GPlIVpH_yqdCsG4_M3TkcpQhZMdRpGS0sBsg4",
+          "scope": "The target covers the steady-state single-mode stable thermal oscillator and finite measurements, including arbitrary phase and noise. The paper treats ideal homodyne limits, and discusses multimode and adaptive monitoring in separate passages.",
+          "source_statement": "The paragraph after Eq. (66) in section VI A, page 12, conjectures that the aligned phase-zero measurement is globally optimal at steady state."
+        },
+        "dependencies": "The model uses the paper’s Eqs. (1), (21), (22), (25), (52), (55), (57), (58) and (66). The target depends on Mathlib, and the solution cites the fixed TrureTuring declaration GeneralDyneSteadyStateOptimality.result.",
+        "domains": "The scalars are real and both covariances are real two by two symmetric matrices with complex positive semidefinite uncertainty matrices.",
+        "evidence": {
+          "audit_sha256": "2e8ab02eb85dc0503256b3879bfebf643f78ec1727400d3d8ad7be3d80d3bf85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59383db59e2358b9c7b63cda9d55b8316f29e39bc3a2c843039503cb79e8fd2d"
+        },
+        "nonvacuity": "Aligned attainment provides a stationary physical witness at every admissible parameter triple. At damping two with zero pump and zero bath occupation, the identity is both the aligned measurement and an attaining covariance.",
+        "preparer": "site-publication-5557dad09f672e8642b775b85150e6ae7777b94d",
+        "reviewer": "site-review-BIaIb4GPlIVpH_yqdCsG4_M3TkcpQhZMdRpGS0sBsg4",
+        "source_sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295",
+        "target_digest": "31b04016f85cc16984733fefa66a9f104797b31e4b9de7b62062242f96ad019b"
+      },
       "source": {
         "authors": [
           "K. H. Kua",
@@ -36,7 +60,7 @@
         "revision": "5557dad09f672e8642b775b85150e6ae7777b94d",
         "sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31b04016f85cc16984733fefa66a9f104797b31e4b9de7b62062242f96ad019b"
     }
   }

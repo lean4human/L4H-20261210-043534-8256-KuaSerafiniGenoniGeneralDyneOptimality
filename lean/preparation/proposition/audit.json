@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameter set includes zero pump and zero occupation. The critical pump is excluded by the strict inequality.",
+      "clause": "stable-thermal-regime",
+      "conclusion": "The model assumptions imply the dimensionless bounds 0 ≤ r < 1 and ν ≥ 1 used by both conclusions.",
+      "definitions": "Kappa is the loss rate, chi is the squeezing strength, and nth is the bath occupation.",
+      "dependencies": "The stability range is explicit on page 11 after Eq. (57), where the paper also defines the thermal noise factor.",
+      "hypotheses": "The four inequalities enforce positive damping, nonnegative pump and occupation, and strictly subcritical pump strength.",
+      "nonvacuity": "For example, kappa equal to two, chi equal to zero and nth equal to zero satisfy all four inequalities.",
+      "quantifiers": "The three real parameters are universally quantified before both optimality obligations.",
+      "scope_and_credit": "Kua, Serafini and Genoni supply the stable oscillator regime. The Lean statement keeps its damping scale arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The semidefinite order includes the uncertainty boundary. Pure one-mode measurements with determinant one remain admissible.",
+      "clause": "one-mode-physicality",
+      "conclusion": "The hypothesis covers the source measurement domain across all phases, squeezing values and admissible measurement noise.",
+      "definitions": "Symmetry is explicit, and the index map restricts the complex symplectic form to the ordered one-mode quadratures.",
+      "dependencies": "The matrix dimensions and uncertainty convention follow Eq. (1), the text after Eq. (3), and the seed condition after Eq. (11).",
+      "hypotheses": "Both uses require positive semidefiniteness of the complex Hermitian uncertainty matrix with the plus sign.",
+      "nonvacuity": "The identity covariance satisfies symmetry and its complex uncertainty matrix has eigenvalues zero and two.",
+      "quantifiers": "The same physicality predicate applies to each real two by two measurement and conditional covariance in the bound.",
+      "scope_and_credit": "The authors define the Gaussian covariance domain. Lean uses the one-mode instance of the pinned upstream predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero pump the drift is a scalar matrix. At zero occupation the input is the identity and diffusion is kappa times it.",
+      "clause": "oscillator-coefficients",
+      "conclusion": "The construction supplies the drift and diffusion in the stationary equation. In this convention ΩC equals minus square root of kappa times the identity.",
+      "definitions": "The ordered drift diagonal, passive coupling and input multiple of the identity are literal in Lean. Diffusion appears in steadyEq.",
+      "dependencies": "The symplectic form comes from Eq. (1), diffusion from Eq. (21), and drift and thermal normalization from the paragraph around Eqs. (57) and (58).",
+      "hypotheses": "Kappa is positive and the bath factor is at least one, so the matrices implement the passive thermal model in the stated regime.",
+      "nonvacuity": "The permitted parameters kappa equal to two and zero pump and occupation give a finite real passive coupling and a strictly stable drift.",
+      "quantifiers": "The displayed oscillator matrices are determined by the same damping, squeezing and thermal parameters used throughout the target.",
+      "scope_and_credit": "The paper supplies the oscillator. The pinned formalization fixes C as the passive coupling in the real quadrature convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure measurements with determinant one still give a positive definite input-plus-measurement matrix, including at zero bath occupation.",
+      "clause": "monitoring-coefficients",
+      "conclusion": "The order of Omega, coupling and input in E and of coupling and Omega in B preserves the cross terms in the modified drift and diffusion.",
+      "definitions": "Lean uses the positive square root of the inverse input-plus-measurement matrix. This equals the positive inverse square root on the physical domain.",
+      "dependencies": "The definitions of B and E follow Eqs. (22) and (25). Eq. (55) defines the modified drift and diffusion using ordinary transposes.",
+      "hypotheses": "Positive definiteness of the input plus the physical measurement covariance makes the inverse and positive square root well-defined.",
+      "nonvacuity": "For an identity measurement in a vacuum bath the input-plus-measurement matrix is twice the identity, so its positive inverse square root exists.",
+      "quantifiers": "For each physical finite measurement the coefficients are computed from its covariance and the fixed thermal bath.",
+      "scope_and_credit": "The authors give the continuous monitoring coefficients. The explicit L in the manuscript names the expression inlined by the Lean definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero pump and zero occupation leave the same stationary equation in force and require no positive-temperature division.",
+      "clause": "stationary-riccati",
+      "conclusion": "The comparison uses stationary conditional covariances solving Eq. (55), with the sign and placement of every matrix factor preserved.",
+      "definitions": "The derivative is zero and Lean expands both modified drift terms, the corrected diffusion, and the negative quadratic measurement term.",
+      "dependencies": "Eq. (25) supplies the conditional time evolution and Eq. (55) sets its derivative to zero in the oscillator application.",
+      "hypotheses": "Physicality supplies real symmetry of S, which matches the transpose expansion of the monitoring term in Eq. (25).",
+      "nonvacuity": "With kappa equal to two, chi and nth zero, and M equal to the identity, S equal to the identity solves the stationary equation.",
+      "quantifiers": "The stationarity condition concerns the same pair of measurement and conditional covariances introduced by the theorem.",
+      "scope_and_credit": "The stationary equation is from the paper. Convergence and uniqueness are outside the two obligations in the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero pump the value is nu, and for a vacuum bath it is one. The strict subcritical condition preserves the domain of the measurement formula.",
+      "clause": "explicit-minimum",
+      "conclusion": "The formula gives the exact square root of the minimum determinant and appears on the lower side of the inequality.",
+      "definitions": "The explicit minimum is the positive root recorded as vStar at upstream lines 100–102 and uses dimensionless pump and thermal factor.",
+      "dependencies": "Eq. (52) identifies the objective and Eq. (66) identifies the measurement. The explicit minimum is credited to the pinned result and its definition.",
+      "hypotheses": "The stability and temperature bounds give a nonnegative first radicand and a positive second radicand.",
+      "nonvacuity": "The allowed zero-pump vacuum parameters give the finite candidate value one, attained by the covariance of the identity example.",
+      "quantifiers": "Every parameter triple determines one common candidate value for the universal inequality and the attaining covariance.",
+      "scope_and_credit": "The paper states the phase-zero optimizer and global conjecture. TrureTuring supplies the closed-form optimum certified in both conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality for degenerate parameters and physical measurements of every finite phase and noise level.",
+      "clause": "global-lower-bound",
+      "conclusion": "Lean places vStar on the left of the non-strict inequality, giving a lower bound and hence the correct optimization direction.",
+      "definitions": "The objective is the positive determinant square root in Eq. (52), which is the single symplectic eigenvalue of S.",
+      "dependencies": "Eq. (52) converts maximizing daemonic ergotropy to minimizing the determinant square root. The conjecture is in the paragraph after Eq. (66).",
+      "hypotheses": "The comparison uses physicality of both matrices and the stationary Riccati premise at the same parameter values.",
+      "nonvacuity": "The separate aligned witness supplies a physical stationary pair for every admissible parameter triple, and the identity pair is one example.",
+      "quantifiers": "For each stable bath and pump triple, the first conjunct quantifies over every physical finite M and every physical stationary S for that M.",
+      "scope_and_credit": "The authors give numerical support for nonzero phases. The formal lower bound in the stated finite measurement domain is due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero pump both entries equal one. Along the aligned optimizer family the singular homodyne limit occurs at the excluded threshold.",
+      "clause": "aligned-pure-measurement",
+      "conclusion": "The first and second diagonal entries correspond to the x and p quadratures in the same order as the drift.",
+      "definitions": "At phase zero the paper parametrizes the pure covariance by diagonal entries z and its reciprocal. Eq. (66) supplies z.",
+      "dependencies": "The coordinate formula combines the phase-zero covariance parametrization on page 4 and Eq. (66) on page 12.",
+      "hypotheses": "Strict subcriticality makes both denominators positive. The positive diagonal entries multiply to one, giving a physical pure covariance.",
+      "nonvacuity": "The strict pump range gives a finite physical matrix for every allowed r, regardless of the value of the bath factor.",
+      "quantifiers": "For each admissible parameter triple the optimizer is a specified fixed measurement in the oscillator quadrature axes.",
+      "scope_and_credit": "The authors specify the aligned measurement. The use of that measurement to attain the full bound follows the pinned formal theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential remains in force at zero pump and zero temperature. It allows multiple measurements to attain the bound.",
+      "clause": "stationary-attainment",
+      "conclusion": "The witness certifies attainment of the exact bound, which together with the universal inequality proves the finite-domain minimum.",
+      "definitions": "The witness satisfies steadyEq for optMeas at the same parameters and uses equality in the square root of its determinant.",
+      "dependencies": "Eq. (66) identifies the attaining measurement. The fixed upstream aligned_attainment and result supply the stationary witness.",
+      "hypotheses": "The existential shares the four parameter hypotheses and demands physicality and stationarity together for one covariance.",
+      "nonvacuity": "The pinned result gives a physical sStar witness for the full parameter range. For the zero-pump vacuum case the identity is an example.",
+      "quantifiers": "For every admissible parameter triple there exists a physical stationary conditional covariance at the fixed aligned measurement.",
+      "scope_and_credit": "Phase-zero optimality is credited to the paper and the explicit aligned equality with the full lower bound to the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59383db59e2358b9c7b63cda9d55b8316f29e39bc3a2c843039503cb79e8fd2d",
+  "repository": "lean4human/L4H-20261210-043534-8256-KuaSerafiniGenoniGeneralDyneOptimality",
+  "reviewer_operation": "site-review-BIaIb4GPlIVpH_yqdCsG4_M3TkcpQhZMdRpGS0sBsg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target account for all finite-covariance proof obligations of the conjecture after Eq. (66). They retain the full parameter range, physical domains, monitoring coefficients, stationary equation, universal lower bound and aligned attainment. Eq. (52) gives the objective, Eq. (66) gives the measurement, and the explicit optimum and full comparison are credited to the pinned TrureTuring declaration. The separate multimode and adaptive questions are in section VII.",
+  "source_digest": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295",
+  "target_id": "proposition"
+}
