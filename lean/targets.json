@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043534-8256-KuaSerafiniGenoniGeneralDyneOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a stable single-mode optical parametric oscillator coupled to a thermal bath. For every parameter triple in the regime below, put $r=2\\chi/\\kappa$, $\\nu=2n_{\\mathrm{th}}+1$ and\n$$\nv_*=\\frac{(\\nu-1)\\sqrt{1-r^2}+\\sqrt{(\\nu-1)^2(1-r^2)+4\\nu}}{2}.\n$$\nFor every finite physical general-dyne measurement covariance $M$ and every physical stationary conditional covariance $S$ satisfying the Riccati equation for $M$, prove that $\\sqrt{\\det S}\\ge v_*$. Prove also that a physical stationary conditional covariance attains equality for the aligned pure measurement\n$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$\nThis gives the global optimum over the finite measurement covariances, including arbitrary phases and noisy measurements.",
+          "title": "Kua–Serafini–Genoni’s steady-state general-dyne optimality conjecture for a thermal optical parametric oscillator",
+          "value": "Equation (52) makes the steady-state daemonic ergotropy decrease with $\\sqrt{\\det S}$ for a fixed oscillator and bath. The minimum therefore identifies a fixed finite measurement that maximizes the extractable work in this model."
+        },
+        "zh": {
+          "statement": "考虑与热浴耦合的稳定单模光学参量振荡器。对满足下列假设的每组参数，记 $r=2\\chi/\\kappa$、$\\nu=2n_{\\mathrm{th}}+1$，并定义\n$$\nv_*=\\frac{(\\nu-1)\\sqrt{1-r^2}+\\sqrt{(\\nu-1)^2(1-r^2)+4\\nu}}{2}.\n$$\n证明对任意有限的物理广义外差测量协方差 $M$，以及任意满足该测量的稳态 Riccati 方程的物理条件协方差 $S$，都有 $\\sqrt{\\det S}\\ge v_*$。再证明下列与振荡器主轴对齐的纯测量存在达到等号的物理稳态条件协方差\n$$\nM_*=\\operatorname{diag}\\left(\\frac{1-r}{1+r},\\frac{1+r}{1-r}\\right).\n$$\n因此该下界是所有有限测量协方差上的全局最优值，比较范围包括任意测量相位及含噪测量。",
+          "title": "Kua–Serafini–Genoni 的热光学参量振荡器稳态广义外差监测最优性猜想",
+          "value": "按式 (52)，给定振荡器和热浴后，稳态测量辅助可提取功随 $\\sqrt{\\det S}$ 增大而减少。求得该最小值就能确定一种使模型中可提取功达到最大的固定有限测量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. H. Kua",
+          "Alessio Serafini",
+          "Marco G. Genoni"
+        ],
+        "locator": "§ VI A, “Example: daemonic ergotropy in a continuously monitored optical parametric oscillator,” printed and PDF p. 12, right column, paragraph immediately after Eq. (66), beginning “We have also numerically verified that non-zero phases”.",
+        "path": "README.md",
+        "prior_credit": "Kua, Serafini and Genoni establish the phase-zero optimizer in Eq. (66) and conjecture its global optimality. The fixed TrureTuring declaration supplies the explicit minimum and proves both the universal bound and its attainment by the proposed finite measurement.",
+        "revision": "5557dad09f672e8642b775b85150e6ae7777b94d",
+        "sha256": "6b4d41fab4a0da37d1e23d32e90c84de136712e55dd9f0d149e5efdad090e295"
+      },
+      "state": "preparing",
+      "target_digest": "31b04016f85cc16984733fefa66a9f104797b31e4b9de7b62062242f96ad019b"
+    }
+  }
 }
